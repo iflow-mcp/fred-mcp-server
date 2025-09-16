@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { registerFREDTools } from "./fred/tools.js";
@@ -8,7 +9,7 @@ import { dirname, join } from "path";
 /**
  * Create and configure a new FRED MCP server
  */
-export function createServer() {
+export function createServer(): McpServer {
   // Get package.json version
   const __filename = fileURLToPath(import.meta.url);
   const __dirname = dirname(__filename);
@@ -36,13 +37,13 @@ export function createServer() {
 /**
  * Connect and start the MCP server
  */
-export async function startServer(server: McpServer, transport: StdioServerTransport) {
+export async function startServer(server: McpServer, transport: StdioServerTransport): Promise<boolean> {
   console.error("FRED MCP Server starting...");
-
+  
   try {
     await server.connect(transport);
     console.error("FRED MCP Server running on stdio");
-
+    
     // Keep the process running
     process.on('SIGINT', () => {
       console.error("Server shutting down...");
@@ -59,7 +60,7 @@ export async function startServer(server: McpServer, transport: StdioServerTrans
 /**
  * Main entry point
  */
-async function main() {
+async function main(): Promise<void> {
   const server = createServer();
   const transport = new StdioServerTransport();
   
@@ -72,9 +73,8 @@ async function main() {
 // Flag to control execution for testing
 export const TESTING_DISABLED_AUTO_START = false;
 
-// Only run the main function if this file is executed directly
-// and the testing flag is not set
-if (import.meta.url === `file://${process.argv[1]}` && !TESTING_DISABLED_AUTO_START) {
+// Simplified startup logic - always run main unless testing is disabled
+if (!TESTING_DISABLED_AUTO_START) {
   main().catch((error) => {
     console.error("Fatal error in main():", error);
     process.exit(1);
