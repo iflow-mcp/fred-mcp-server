@@ -1,5 +1,5 @@
 {
-  "name": "fred-mcp-server",
+  "name": "@iflow-mcp/fred-mcp-server",
   "version": "1.0.1",
   "description": "Federal Reserve Economic Data (FRED) MCP Server - Access all 800,000+ economic time series with search, browse, and data retrieval capabilities",
   "main": "build/index.js",
